@@ -144,8 +144,8 @@
 				<h2 id="auth-title">{authMode === 'register' ? 'Registrieren' : 'Anmelden'}</h2>
 				<p class="auth-description">
 					{authMode === 'register'
-						? 'Wähle einen eindeutigen Benutzernamen.'
-						: 'Gib deinen bestehenden Benutzernamen ein.'}
+						? 'Wähle einen eindeutigen Benutzernamen und ein Passwort mit mindestens 6 Zeichen.'
+						: 'Gib deinen Benutzernamen und dein Passwort ein.'}
 				</p>
 
 				<div class="auth-tabs" aria-label="Anmeldeart">
@@ -169,8 +169,17 @@
 							value={form?.attemptedUsername ?? ''}
 							placeholder="z. B. Kochlust"
 						/>
+						<label for="login-password">Passwort</label>
+						<input
+							id="login-password"
+							name="password"
+							type="password"
+							required
+							minlength="6"
+							maxlength="128"
+							autocomplete="current-password"
+						/>
 						<button type="submit">Anmelden</button>
-						<p>Für diese Prototyp-Funktion ist kein Passwort nötig.</p>
 					</form>
 				{:else}
 					<form method="POST" action="/?/register" class="auth-form">
@@ -184,8 +193,17 @@
 							value={form?.usernameSuggestion ?? form?.attemptedUsername ?? ''}
 							placeholder="z. B. Kochlust"
 						/>
+						<label for="register-password">Passwort (mindestens 6 Zeichen)</label>
+						<input
+							id="register-password"
+							name="password"
+							type="password"
+							required
+							minlength="6"
+							maxlength="128"
+							autocomplete="new-password"
+						/>
 						<button type="submit">Registrieren</button>
-						<p>Für diese Prototyp-Funktion ist kein Passwort nötig.</p>
 					</form>
 				{/if}
 			{/if}
@@ -478,12 +496,6 @@
 		font: inherit;
 		font-weight: 650;
 		padding: 11px 14px;
-	}
-
-	.auth-form p {
-		color: #85877c;
-		font-size: 0.78rem;
-		margin: 2px 0 0;
 	}
 
 	.logged-in-panel {

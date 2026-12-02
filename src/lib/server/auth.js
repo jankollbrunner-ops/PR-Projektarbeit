@@ -1,7 +1,10 @@
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
 import { getDatabase } from '#lib/server/mongodb.js';
 
 export const SESSION_COOKIE = 'tokrecipe_session';
+const scrypt = promisify(scryptCallback);
+const PASSWORD_HASH_LENGTH = 64;
 
 export async function getUsersCollection() {
 	const database = await getDatabase();
@@ -33,6 +36,28 @@ export function validateUsername(username) {
 		return 'Verwende Buchstaben, Zahlen, Leerzeichen, Punkte, Unterstriche oder Bindestriche.';
 	}
 	return null;
+}
+
+export function validatePassword(password) {
+	const value = String(password ?? '');
+	if (!value) return 'Bitte gib ein Passwort ein.';
+	if (value.length < 6) return 'Das Passwort muss mindestens 6 Zeichen lang sein.';
+	if (value.length > 128) return 'Das Passwort darf höchstens 128 Zeichen lang sein.';
+	return null;
+}
+
+export async function hashPassword(password) {
+	const salt = randomBytes(16).toString('hex');
+	const hash = await scrypt(password, salt, PASSWORD_HASH_LENGTH);
+	return { salt, hash: hash.toString('hex') };
+}
+
+export async function verifyPassword(password, passwordHash) {
+	if (!passwordHash?.salt || !passwordHash?.hash) return false;
+	const expectedHash = Buffer.from(passwordHash.hash, 'hex');
+	if (expectedHash.length !== PASSWORD_HASH_LENGTH) return false;
+	const actualHash = await scrypt(password, passwordHash.salt, PASSWORD_HASH_LENGTH);
+	return timingSafeEqual(expectedHash, actualHash);
 }
 
 export async function getUsernameSuggestion(username) {

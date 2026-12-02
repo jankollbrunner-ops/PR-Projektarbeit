@@ -80,8 +80,8 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 Beschreibt die Gestaltung und Interaktion.
 > **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
 - **Informationsarchitektur:** Die gemeinsame Navigation enthält Home, Rezept hinzufügen, eine Rezeptsuche, eine Anmeldung über das Benutzersymbol sowie den Link «Meine gespeicherten Rezepte». Das Dashboard zeigt kategorisierte Rezeptkarten und ein Zufallsrezept; Erfassungsformular und Detailseite unterstützen das Speichern, Bearbeiten und Löschen. Angemeldete Benutzer verwalten ihre persönliche Liste auf einer eigenen Seite und können dort Rezepte als «Bereits gekocht» markieren.
-- **User Interface Design:** Helles, warmes Dashboard mit korallroten Aktionen, salbeigrüner Hero-Fläche und TikTok-Player-Vorschauen in den Rezeptkarten. Die Detailseite bindet den Player ebenfalls ein und bietet einen externen TikTok-Link als Ausweichmöglichkeit. Das Login-/Registrierungsfenster öffnet sich beim Benutzersymbol, beim Zugriff auf die persönliche Liste und beim Speichern eines Rezepts; angemeldete Benutzer sehen dort nur ihren Benutzernamen und den Abmeldebutton.
-- **Designentscheidungen:** Klare Typografie und sichtbare Aktionen unterstützen die spontane Nutzung. Zutaten, optionale schriftliche Kochschritte und optionale Portionenzahl sind getrennt und schnell erfassbar; wenn eine schriftliche Anleitung fehlt, hilft das eingebettete Video beim Nachkochen. Bewertungen können nach jedem erneuten Kochen ergänzt werden; Karten und Detailansicht zeigen den Durchschnitt sowie die Anzahl der Bewertungen. Registrierung und Anmeldung benötigen für den Prototyp keinen Passwortschutz, da sie nur für persönliche Listen dienen.
+- **User Interface Design:** Helles, warmes Dashboard mit korallroten Aktionen, salbeigrüner Hero-Fläche und TikTok-Player-Vorschauen in den Rezeptkarten. Die Detailseite bindet den Player ebenfalls ein und bietet einen externen TikTok-Link als Ausweichmöglichkeit. Besonderes Augenmerk lag auf der mobilen Rezeptdetailansicht: Zutaten, Zubereitung, Bewertungen und Video sollen auf einem Handy übersichtlich angeordnet und gut bedienbar sein. Das Login-/Registrierungsfenster öffnet sich beim Benutzersymbol, beim Zugriff auf die persönliche Liste und beim Speichern eines Rezepts; angemeldete Benutzer sehen dort nur ihren Benutzernamen und den Abmeldebutton.
+- **Designentscheidungen:** Klare Typografie und sichtbare Aktionen unterstützen die spontane Nutzung. Zutaten, optionale schriftliche Kochschritte und optionale Portionenzahl sind getrennt und schnell erfassbar; wenn eine schriftliche Anleitung fehlt, hilft das eingebettete Video beim Nachkochen. Bewertungen können nach jedem erneuten Kochen ergänzt werden; Karten und Detailansicht zeigen den Durchschnitt sowie die Anzahl der Bewertungen. Anmeldung und Registrierung erfordern ein Passwort mit mindestens sechs Zeichen.
 - **Screenshots des Prototyps:** Die Screenshots zeigen die wichtigsten Ansichten. Vor der Abgabe sicherstellen, dass sichtbare Benutzernamen und Rezeptdaten als Testdaten geeignet sind.
 
   **Dashboard** – Navigation, Kategorien, Rezeptkarten mit TikTok-Vorschauen und Zufallsrezept-Schaltfläche:
@@ -96,13 +96,22 @@ Beschreibt die Gestaltung und Interaktion.
   **Rezept bearbeiten** – Geöffnetes Bearbeitungsformular auf der Detailseite:
   ![Geöffnetes Bearbeitungsformular](./docs/screenshots/recipe-edit.jpeg)
 
+  **Smartphoneansichten** – Für kleinere Displays angepasste Übersichten und Formulare:
+  ![TokRecipe-Dashboard auf einem Smartphone](./docs/screenshots/dashboard-phone.jpeg)
+
+  ![Rezeptformular auf einem Smartphone](./docs/screenshots/recipe-form-phone.jpeg)
+
+  ![Rezeptdetail auf einem Smartphone](./docs/screenshots/recipe-detail-phone.jpeg)
+
+  ![Gespeicherte Rezepte auf einem Smartphone](./docs/screenshots/saved-recipe-phone.jpeg)
+
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
 - **Technologie-Stack (lokal installierte Versionen, Stand 26.11.2026):** SvelteKit 3.4.0, Svelte 5.58.0, Vite 8.3.8, `@sveltejs/adapter-netlify` 7.0.1, `@sveltejs/vite-plugin-svelte` 7.3.1, MongoDB Node.js Driver 6.22.0, Node.js 24.21.0 und npm 11.19.0. Die Versionen der JavaScript-Pakete stammen aus der installierten Projektumgebung; Node.js und npm sind die auf dem Entwicklungsrechner verwendeten Versionen.
 - **Tooling:** Visual Studio Code, Git 2.56.0.windows.4, MongoDB Compass und MongoDB Atlas. KI-Unterstützung ist in Kap. 6 dokumentiert.
 - **Vorgehen bei der Implementierung:** Iterative Umsetzung der Dashboard-Oberfläche, Formular- und Detail-Workflows sowie der serverseitigen MongoDB-Anbindung. Die Verbindung zu MongoDB Atlas wurde eingerichtet und vom Studierenden als funktionsfähig bestätigt. Das Löschen eines Rezepts erfordert ein serverseitig geprüftes Admin-Passwort aus `ADMIN_DELETE_PASSWORD`. TikTok-Videos werden über den offiziellen Embed Player eingebunden; für noch nicht auflösbare Kurzlinks wird die Video-ID über TikToks oEmbed-Schnittstelle ermittelt.
 - **Struktur & Komponenten:** Die Anwendung und ihre Dateien liegen direkt im Repository-Stammverzeichnis. `src/routes/+page.svelte` und `+page.server.js` zeigen und suchen Rezepte. `/recipes/new` erfasst ein Rezept; `/recipes/[id]` zeigt, bearbeitet und löscht es. `src/lib/server/mongodb.js` kapselt den Datenbankzugriff; `recipe-form.js` validiert Formulareingaben. Das gemeinsame Layout und die Routenseiten sind Svelte-Komponenten.
-- **Daten & Schnittstellen:** Rezepte werden serverseitig in der MongoDB-Datenbank `tokrecipe`, Collection `recipes`, gespeichert und von dort geladen. Einzelbewertungen werden als Liste gespeichert; der angezeigte Bewertungswert ist ihr Durchschnitt. Ältere Rezepte mit einer einzelnen Bewertung werden weiterhin unterstützt. Benutzer werden über eindeutige Benutzernamen in der Collection `users` verwaltet, Sitzungen werden in `sessions` gespeichert und persönliche Rezeptzuordnungen sowie deren Kochstatus in `savedRecipes`. Die Benutzeranmeldung ist für diesen Prototyp bewusst ohne Passwort umgesetzt. Die Verbindungsdaten liegen lokal in `.env` und werden nicht versioniert. Die Datenbank und Collections entstehen mit den ersten gespeicherten Daten.
+- **Daten & Schnittstellen:** Rezepte werden serverseitig in der MongoDB-Datenbank `tokrecipe`, Collection `recipes`, gespeichert und von dort geladen. Einzelbewertungen werden als Liste gespeichert; der angezeigte Bewertungswert ist ihr Durchschnitt. Ältere Rezepte mit einer einzelnen Bewertung werden weiterhin unterstützt. Benutzer werden über eindeutige Benutzernamen in der Collection `users` verwaltet; Passwörter werden mit Salt und scrypt-Hash gespeichert. Sitzungen werden in `sessions` gespeichert und persönliche Rezeptzuordnungen sowie deren Kochstatus in `savedRecipes`. Die Verbindungsdaten liegen lokal in `.env` und werden nicht versioniert. Die Datenbank und Collections entstehen mit den ersten gespeicherten Daten.
 - **Deployment:** Die App ist auf Netlify veröffentlicht; Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). **[EIGENE ERGÄNZUNG: den auf Netlify tatsächlich getesteten Deploy/Commit dokumentieren.]**
 - **Besondere Entscheidungen:** Der Prototyp trennt den verbindlichen Rezeptmanager vom optionalen Benutzersystem: Rezepte können auch ohne Anmeldung angesehen und erstellt werden. Die personalisierten Funktionen werden zusätzlich in Kapitel 4.1 dokumentiert.
 - **Erfüllung des Mindestumfangs:** Abgedeckt sind ein funktionsfähiges SvelteKit-Dashboard mit Suche und Kategorien, die Erfassung eines Rezepts mit Zutaten und Link, die Detailansicht, das Bearbeiten und Löschen sowie die funktionsfähige MongoDB-Anbindung. SvelteKit-Routing und serverseitige Form Actions bilden die interaktive Anwendung; Eingabevalidierung, Fehlermeldungen und Erfolgsfeedback sind vorhanden. Die Oberfläche ist für Desktop und kleinere Bildschirmgrössen responsiv umgesetzt. Die App ist unter [tokrecipe.netlify.app](https://tokrecipe.netlify.app/) veröffentlicht. Ende-zu-Ende-Tests werden fortlaufend durchgeführt; Testresultate und allfällige Usability-Nachweise sind für die finale Dokumentation zu ergänzen.
@@ -136,19 +145,25 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototyp.
 
 #### 4.1.1 Benutzeranmeldung und Registrierung
-- **Beschreibung & Nutzen:** Benutzer können sich mit einem eindeutigen Benutzernamen anmelden oder registrieren. Die Anmeldung ermöglicht persönliche Funktionen, ohne dass für den Prototyp ein Passwort eingegeben werden muss. Bei bereits vergebenen Namen werden eine Fehlermeldung und ein freier Vorschlag wie «Name2» angezeigt.
+- **Beschreibung & Nutzen:** Benutzer können sich mit einem eindeutigen Benutzernamen und einem Passwort mit mindestens sechs Zeichen anmelden oder registrieren. Bei bereits vergebenen Namen werden eine Fehlermeldung und ein freier Vorschlag wie «Name2» angezeigt; bei fehlendem oder falschem Passwort wird eine entsprechende Fehlermeldung ausgegeben.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt keine Benutzerkonten oder Authentifizierung. Die Anmeldung geht deshalb über das rezeptorientierte CRUD hinaus.
-- **Umsetzung:** Das gemeinsame Login-/Registrierungsfenster liegt in `src/routes/+layout.svelte`. Die Anmeldung wird serverseitig in `src/routes/+page.server.js` verarbeitet. Benutzerdaten und Sitzungen verwaltet `src/lib/server/auth.js` in den MongoDB-Collections `users` und `sessions`; die Sitzung wird als HttpOnly-Cookie geführt.
+- **Umsetzung:** Das gemeinsame Login-/Registrierungsfenster liegt in `src/routes/+layout.svelte`. Die Anmeldung wird serverseitig in `src/routes/+page.server.js` verarbeitet. Benutzerdaten und Sitzungen verwaltet `src/lib/server/auth.js` in den MongoDB-Collections `users` und `sessions`; Passwörter werden gesalzen und mit scrypt gehasht, die Sitzung wird als HttpOnly-Cookie geführt. Konten, die vor der Passwortpflicht angelegt wurden, können sich nicht mit ihrem bisherigen Benutzernamen anmelden und benötigen ein neues Konto.
 - **Nachweise:**
-  - **Registrierungsfenster:** zeigt die Auswahl zwischen Anmeldung und Registrierung.
+  - **Anmeldefenster:** zeigt das Passwortfeld bei der Anmeldung.
 
-    ![TokRecipe-Registrierungsfenster](./docs/screenshots/user-login-interface.jpeg)
+    ![TokRecipe-Anmeldefenster mit Passwortfeld](./docs/screenshots/user-login-interface.jpeg)
   - **Angemeldeter Zustand:** zeigt den Benutzernamen und den Abmeldebutton.
 
     ![TokRecipe angemeldet mit Benutzeraktionen](./docs/screenshots/user-logged-in.jpeg)
   - **Bereits vergebener Benutzername:** zeigt die Fehlermeldung und den freien Vorschlag «Jan1».
 
-    ![Fehlermeldung und Namensvorschlag bei doppelter Registrierung](./docs/screenshots/registration-duplicate-error.jpeg)
+    ![Fehlermeldung und Namensvorschlag bei doppelter Registrierung](./docs/screenshots/registration-duplicate-error.png)
+  - **Passwort bei der Registrierung nicht ausgefüllt:** zeigt die Pflichtfeld-Fehlermeldung.
+
+    ![Pflichtfeld-Fehlermeldung für ein fehlendes Passwort bei der Registrierung](./docs/screenshots/fehlendes-passwort-registrierung.png)
+  - **Passwort zu kurz:** zeigt die Mindestlängen-Fehlermeldung bei weniger als sechs Zeichen.
+
+    ![Mindestlängen-Fehlermeldung für ein zu kurzes Registrierungspasswort](./docs/screenshots/zukurzespasswort-registrierung.png)
   Relevante Codestellen: `src/routes/+layout.svelte`, `src/routes/+page.server.js`, `src/lib/server/auth.js`.
 - **Bezug zur Evaluation:** _[Nach Durchführung der Evaluation ergänzen; falls die Anmeldung nicht aus einer Evaluation abgeleitet wurde, «Nein» angeben.]_
 
@@ -156,9 +171,9 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 - **Beschreibung & Nutzen:** Angemeldete Benutzer können Rezepte auf der Detailseite speichern und auf der persönlichen Seite «Meine gespeicherten Rezepte» verwalten. Rezepte können als «Bereits gekocht» markiert, wieder geöffnet oder aus der Liste entfernt werden.
 - **Abgrenzung zum Mindestumfang:** Eine personalisierte Rezeptliste, der Kochstatus und Login-Abhängigkeit sind für den verbindlichen Rezeptmanager nicht gefordert.
 - **Umsetzung:** Die Seite und ihre Aktionen liegen in `src/routes/saved/+page.svelte` und `src/routes/saved/+page.server.js`. Zuordnungen und Kochstatus werden in der MongoDB-Collection `savedRecipes` gespeichert. Auf der Detailseite befinden sich die Aktionen zum Speichern und Entfernen in `src/routes/recipes/[id]/+page.svelte` und `src/routes/recipes/[id]/+page.server.js`.
-- **Nachweise:** Der Screenshot zeigt offene und bereits gekochte Rezepte sowie die Aktionen «Bereits gekocht», «Zurück zu offen» und «Entfernen». Der gespeicherte Zustand auf einer Detailseite ist im Rezeptdetail-Screenshot in Kapitel 3.4.1 zu sehen.
+- **Nachweise:** Die Screenshots zeigen offene und bereits gekochte Rezepte sowie die Aktionen «Bereits gekocht», «Zurück zu offen» und «Entfernen» – sowohl [auf dem Desktop](./docs/screenshots/saved_recipe.jpeg) als auch [auf dem Smartphone](./docs/screenshots/saved-recipe-phone.jpeg). Der gespeicherte Zustand auf der Detailseite und die Bestätigung nach dem Speichern sind ebenfalls dokumentiert:
 
-  ![Gespeicherte und bereits gekochte Rezepte](./docs/screenshots/saved_recipe.jpeg)
+  ![Rezept gespeichert mit sichtbarer Erfolgsmeldung](./docs/screenshots/recipe-saved-feedback.jpeg)
 
   Relevante Codestellen: `src/routes/saved/+page.svelte`, `src/routes/saved/+page.server.js`, `src/routes/recipes/[id]/+page.server.js`.
 - **Bezug zur Evaluation:** _[Nach Durchführung der Evaluation ergänzen; andernfalls «Nein» angeben.]_
@@ -238,7 +253,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 
 ### 6.3 Reflexion
 - **Nutzen:** Google Gemini half insbesondere beim schnellen Strukturieren von Problemraum, Zielgruppen, HMW-Fragen, Personas, Workflows und technischen Alternativen. NotebookLM ermöglichte den thematischen Abgleich mit den Modulunterlagen. Figma Make beschleunigte die Überarbeitung des visuellen Konzepts, GitHub Copilot unterstützte repetitive Implementierungs-, Validierungs- und Dokumentationsaufgaben.
-- **Grenzen:** Generierte Inhalte waren nicht automatisch inhaltlich, technisch oder rechtlich korrekt. Beispielsweise mussten vorgeschlagene Textformulierungen, Persona-Annahmen, Schnittstellen, Datenstrukturen und UI-Lösungen mit dem eigenen Projekt, den Modulanforderungen und der tatsächlich verfügbaren Technik abgeglichen werden. Die Authentifizierung mit Benutzername ohne Passwort ist als Prototyp-Lösung bewusst vereinfacht.
+- **Grenzen:** Generierte Inhalte waren nicht automatisch inhaltlich, technisch oder rechtlich korrekt. Beispielsweise mussten vorgeschlagene Textformulierungen, Persona-Annahmen, Schnittstellen, Datenstrukturen und UI-Lösungen mit dem eigenen Projekt, den Modulanforderungen und der tatsächlich verfügbaren Technik abgeglichen werden. Der Passwortschutz des Prototyps verwendet eine kurze Mindestlänge von sechs Zeichen und ist daher nicht als produktionsreife Authentifizierung gedacht.
 - **Risiken/Qualitätssicherung:** Risiken lagen in inhaltlichen Halluzinationen, veralteten API-Vorschlägen, unvollständigen Tests, fehlenden Nachweisen, Urheberrechtsfragen und einer zu breiten oder unsicheren Implementierung. Ein konkreter UI-Fehler zeigte den Wert wiederholter Workflow-Tests: Nach erfolgreicher Anmeldung öffnete ein Klick auf das Login-Symbol weiterhin die Anmeldemaske statt der Benutzeraktionen. Der Fehler wurde beim manuellen Durchspielen entdeckt, korrigiert und erneut geprüft. Dadurch wurde nicht nur die Anmeldung selbst, sondern auch der Zustand der Oberfläche danach überprüft. Weitere Qualitätssicherungsmassnahmen waren die Einbettung über die offizielle TikTok-Schnittstelle, serverseitige Validierung, private Umgebungsvariablen, der Abgleich mit den Bewertungskriterien und Produktions-Build-Prüfungen.
 - **Verantwortung:** Sämtliche Architekturentscheidungen, Code-Anpassungen, MongoDB-Konfigurationen, Tests, Dokumentation und rechtliche Prüfungen wurden eigenverantwortlich durchgeführt und validiert. Alle KI-generierten Vorschläge blieben Vorschläge und wurden nicht ungeprüft übernommen.
 

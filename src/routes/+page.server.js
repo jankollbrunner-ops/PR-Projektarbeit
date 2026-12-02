@@ -8,8 +8,11 @@ import {
 	deleteSession,
 	getUsernameSuggestion,
 	getUsersCollection,
+	hashPassword,
 	normalizeUsername,
-	validateUsername
+	validatePassword,
+	validateUsername,
+	verifyPassword
 } from '#lib/server/auth.js';
 
 function escapeRegex(value) {
@@ -69,9 +72,14 @@ export const actions = {
 	register: async ({ cookies, request }) => {
 		const formData = await request.formData();
 		const username = String(formData.get('username') ?? '').trim().replace(/\s+/g, ' ');
+		const password = String(formData.get('password') ?? '');
 		const validationError = validateUsername(username);
 		if (validationError) {
 			return fail(400, { authError: validationError, authMode: 'register', attemptedUsername: username });
+		}
+		const passwordError = validatePassword(password);
+		if (passwordError) {
+			return fail(400, { authError: passwordError, authMode: 'register', attemptedUsername: username });
 		}
 
 		const users = await getUsersCollection();
@@ -89,7 +97,14 @@ export const actions = {
 
 		const now = new Date();
 		try {
-			const result = await users.insertOne({ username, usernameKey, createdAt: now, updatedAt: now });
+			const passwordHash = await hashPassword(password);
+			const result = await users.insertOne({
+				username,
+				usernameKey,
+				passwordHash,
+				createdAt: now,
+				updatedAt: now
+			});
 			await createSession(cookies, result.insertedId);
 			return { authSuccess: `Willkommen, ${username}!` };
 		} catch (cause) {
@@ -107,10 +122,16 @@ export const actions = {
 	},
 
 	login: async ({ cookies, request }) => {
-		const username = String((await request.formData()).get('username') ?? '').trim().replace(/\s+/g, ' ');
+		const formData = await request.formData();
+		const username = String(formData.get('username') ?? '').trim().replace(/\s+/g, ' ');
+		const password = String(formData.get('password') ?? '');
 		const validationError = validateUsername(username);
 		if (validationError) {
 			return fail(400, { authError: validationError, authMode: 'login', attemptedUsername: username });
+		}
+		const passwordError = validatePassword(password);
+		if (passwordError) {
+			return fail(400, { authError: passwordError, authMode: 'login', attemptedUsername: username });
 		}
 
 		const users = await getUsersCollection();
@@ -118,6 +139,21 @@ export const actions = {
 		if (!user) {
 			return fail(404, {
 				authError: 'Dieser Benutzername wurde noch nicht registriert.',
+				authMode: 'login',
+				attemptedUsername: username
+			});
+		}
+
+		if (!user.passwordHash) {
+			return fail(400, {
+				authError: 'Für dieses Konto wurde noch kein Passwort eingerichtet. Bitte registriere ein neues Konto.',
+				authMode: 'login',
+				attemptedUsername: username
+			});
+		}
+		if (!(await verifyPassword(password, user.passwordHash))) {
+			return fail(400, {
+				authError: 'Das Passwort ist falsch.',
 				authMode: 'login',
 				attemptedUsername: username
 			});
