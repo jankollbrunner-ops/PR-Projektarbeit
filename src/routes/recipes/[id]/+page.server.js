@@ -4,7 +4,7 @@ import { ADMIN_DELETE_PASSWORD } from '$app/env/private';
 import { getRecipesCollection } from '#lib/server/mongodb.js';
 import { readRecipeForm } from '#lib/server/recipe-form.js';
 import { appendRecipeRating, getRecipeRatingSummary } from '#lib/server/recipe-rating.js';
-import { getSavedRecipesCollection, getSessionUser } from '#lib/server/auth.js';
+import { getSavedRecipesCollection, getSessionUser, saveRecipeForUser } from '#lib/server/auth.js';
 import { parseTikTokVideoId, resolveTikTokVideoId } from '#lib/server/tiktok.js';
 
 function getObjectId(id) {
@@ -110,22 +110,7 @@ export const actions = {
 			return fail(401, { saveError: 'Bitte melde dich an, um Rezepte zu speichern.' });
 		}
 
-		const savedRecipes = await getSavedRecipesCollection();
-		await savedRecipes.updateOne(
-			{ userId: new ObjectId(user._id), recipeId: params.id },
-			{
-				$set: {
-					isCooked: false,
-					updatedAt: new Date()
-				},
-				$setOnInsert: {
-					userId: new ObjectId(user._id),
-					recipeId: params.id,
-					savedAt: new Date()
-				}
-			},
-			{ upsert: true }
-		);
+		await saveRecipeForUser(user._id, params.id);
 
 		return { saveSuccess: 'Das Rezept wurde gespeichert.' };
 	},

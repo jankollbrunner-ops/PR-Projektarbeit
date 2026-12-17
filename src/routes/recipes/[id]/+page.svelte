@@ -1,10 +1,15 @@
 <script>
+	import { roundRatingUpToHalfStar } from '#lib/rating-display.js';
+
 	let { data, form } = $props();
 	let deletePromptOpen = $state(false);
+	let displayRating = $derived(roundRatingUpToHalfStar(data.recipe.rating));
 
 	function openLogin(event) {
 		event.preventDefault();
-		window.dispatchEvent(new CustomEvent('tokrecipe-auth-open'));
+		window.dispatchEvent(
+			new CustomEvent('tokrecipe-auth-open', { detail: { saveRecipeId: data.recipe._id } })
+		);
 	}
 </script>
 
@@ -31,7 +36,11 @@
 					>
 						<span class="rating-stars">
 							{#each [1, 2, 3, 4, 5] as star}
-								<span class:filled={star <= Math.round(data.recipe.rating)} aria-hidden="true">★</span>
+								<span
+									class:filled={star <= Math.floor(displayRating)}
+									class:half-filled={displayRating === star - 0.5}
+									aria-hidden="true">★</span
+								>
 							{/each}
 						</span>
 						<span class="rating-average">
@@ -300,6 +309,14 @@
 
 	.recipe-meta .filled {
 		color: #efa03c;
+	}
+
+	.rating-stars .half-filled {
+		background: linear-gradient(90deg, #efa03c 50%, #d8d7ce 50%);
+		background-clip: text;
+		color: transparent;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
 	}
 
 	.save-recipe-bar {

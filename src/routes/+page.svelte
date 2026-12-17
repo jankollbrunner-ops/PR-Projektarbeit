@@ -1,4 +1,6 @@
 <script>
+	import { roundRatingUpToHalfStar } from '#lib/rating-display.js';
+
 	let { data } = $props();
 
 	const categoryIcons = {
@@ -95,6 +97,7 @@
 						</div>
 						<div class="recipe-grid">
 							{#each data.recipes.filter((recipe) => recipe.category === category) as recipe (recipe._id)}
+								{@const displayRating = roundRatingUpToHalfStar(recipe.rating)}
 								<article class="recipe-card">
 									<div class="recipe-art-card recipe-cover">
 										{#if recipe.videoId}
@@ -127,7 +130,11 @@
 													: 'Noch nicht bewertet'}
 											>
 												{#each [1, 2, 3, 4, 5] as star}
-													<span class:filled={star <= Math.round(recipe.rating)} aria-hidden="true">★</span>
+													<span
+														class:filled={star <= Math.floor(displayRating)}
+														class:half-filled={displayRating === star - 0.5}
+														aria-hidden="true">★</span
+													>
 												{/each}
 											</span>
 											<span class="rating-average">{recipe.ratingCount ? recipe.rating.toFixed(1) : '–'}</span>
@@ -519,6 +526,14 @@
 
 	.rating .filled {
 		color: #efa03c;
+	}
+
+	.rating .half-filled {
+		background: linear-gradient(90deg, #efa03c 50%, #d8d7ce 50%);
+		background-clip: text;
+		color: transparent;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
 	}
 
 	.rating-average {

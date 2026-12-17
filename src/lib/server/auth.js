@@ -1,5 +1,6 @@
 import { randomBytes, randomUUID, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
+import { ObjectId } from 'mongodb';
 import { getDatabase } from '#lib/server/mongodb.js';
 
 export const SESSION_COOKIE = 'tokrecipe_session';
@@ -21,6 +22,26 @@ export async function getSessionsCollection() {
 export async function getSavedRecipesCollection() {
 	const database = await getDatabase();
 	return database.collection('savedRecipes');
+}
+
+export async function saveRecipeForUser(userId, recipeId) {
+	const savedRecipes = await getSavedRecipesCollection();
+	const userObjectId = new ObjectId(userId);
+	await savedRecipes.updateOne(
+		{ userId: userObjectId, recipeId },
+		{
+			$set: {
+				isCooked: false,
+				updatedAt: new Date()
+			},
+			$setOnInsert: {
+				userId: userObjectId,
+				recipeId,
+				savedAt: new Date()
+			}
+		},
+		{ upsert: true }
+	);
 }
 
 export function normalizeUsername(username) {

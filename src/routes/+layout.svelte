@@ -6,38 +6,45 @@
 	let searchQuery = $derived(page.url.searchParams.get('q') ?? '');
 	let authModalOpen = $state(false);
 	let authMode = $state('login');
+	let pendingSaveRecipeId = $state('');
 
 	$effect(() => {
 		if (form?.authError) {
 			authModalOpen = true;
 			authMode = form.authMode ?? 'login';
+			pendingSaveRecipeId = form.pendingSaveRecipeId ?? '';
 		}
 	});
 
 	$effect(() => {
 		if (form?.authSuccess) {
-			authModalOpen = false;
+			closeAuth();
 		}
 	});
 
 	$effect(() => {
 		if (page.url.searchParams.get('auth') === '1') {
-			authModalOpen = true;
-			authMode = 'login';
+			openAuth('login');
 		}
 	});
 
 	$effect(() => {
-		function handleAuthOpen() {
-			openAuth('login');
+		function handleAuthOpen(event) {
+			openAuth('login', event.detail);
 		}
 		window.addEventListener('tokrecipe-auth-open', handleAuthOpen);
 		return () => window.removeEventListener('tokrecipe-auth-open', handleAuthOpen);
 	});
 
-	function openAuth(mode = 'login') {
+	function openAuth(mode = 'login', options = {}) {
 		authMode = mode;
+		pendingSaveRecipeId = options.saveRecipeId ?? '';
 		authModalOpen = true;
+	}
+
+	function closeAuth() {
+		authModalOpen = false;
+		pendingSaveRecipeId = '';
 	}
 
 	function openSavedRecipes(event) {
@@ -116,9 +123,9 @@
 	<div
 		class="auth-backdrop"
 		role="presentation"
-		onclick={() => (authModalOpen = false)}
+		onclick={closeAuth}
 		onkeydown={(event) => {
-			if (event.key === 'Escape') authModalOpen = false;
+			if (event.key === 'Escape') closeAuth();
 		}}
 	>
 		<div
@@ -130,7 +137,7 @@
 			onclick={(event) => event.stopPropagation()}
 			onkeydown={(event) => event.stopPropagation()}
 		>
-			<button class="auth-close" type="button" aria-label="Fenster schließen" onclick={() => (authModalOpen = false)}>×</button>
+			<button class="auth-close" type="button" aria-label="Fenster schließen" onclick={closeAuth}>×</button>
 			<p class="auth-kicker">TokRecipe Benutzerkonto</p>
 
 			{#if data.user}
@@ -159,6 +166,9 @@
 
 				{#if authMode === 'login'}
 					<form method="POST" action="/?/login" class="auth-form">
+						{#if pendingSaveRecipeId}
+							<input type="hidden" name="saveRecipeId" value={pendingSaveRecipeId} />
+						{/if}
 						<label for="login-username">Benutzername</label>
 						<input
 							id="login-username"
@@ -183,6 +193,9 @@
 					</form>
 				{:else}
 					<form method="POST" action="/?/register" class="auth-form">
+						{#if pendingSaveRecipeId}
+							<input type="hidden" name="saveRecipeId" value={pendingSaveRecipeId} />
+						{/if}
 						<label for="register-username">Benutzername</label>
 						<input
 							id="register-username"
