@@ -1,26 +1,18 @@
 # Projektdokumentation – TokRecipe
 
-> **Vor der Abgabe ergänzen:** Alle mit **[EIGENE ERGÄNZUNG]** markierten Stellen ausfüllen und diese Hinweise danach entfernen. Screenshots liegen unter `docs/screenshots/`; die unten aufgeführten Dateien werden direkt eingebunden. Noch fehlende Nachweisbilder sind als Empfehlung markiert. Testresultate, Modellnamen und getesteter Deployment-Stand müssen den tatsächlich gemachten Erfahrungen entsprechen.
-
 ## Projektübersicht & Zugänge
 
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | TokRecipe – TikTok-Rezept-Manager |
-| Verfasser/in | Jan Kollbrunner, BIS VZ B |
+| Verfasser/in | Jan Kollbrunner, BISVZB |
 | GitHub-Repository | [jankollbrunner-ops/PR-Projektarbeit](https://github.com/jankollbrunner-ops/PR-Projektarbeit) |
 | Aktuelle App | [TokRecipe auf Netlify](https://tokrecipe.netlify.app/) |
 | Getestete Version | [TokRecipe auf Netlify](https://tokrecipe.netlify.app/) (Git-Commit: `0742cec`, Testdatum: 16.12.2026) |
-| Testzugänge | Nicht erforderlich |
+| Testzugänge | Registrierung mit eigenen Testdaten möglich. Das Admin-Passwort zum Testen der Löschfunktion wird separat über Moodle bereitgestellt. |
 | Ursprüngliches Mockup (ohne KI) | [Rezept-Manager in Figma](https://www.figma.com/proto/8hAzFUaj6PIxLZ8Yh4tYLs/Rezept-Manager?node-id=0-1&t=3nkpRtnEPffGPvk9-1) |
 | Überarbeitetes Mockup (Figma Make, KI) | [TokRecipe Recipe Manager](https://www.figma.com/make/Bx2pNObWdH60wCJHXJLxu2/TokRecipe-Recipe-Manager?fullscreen=1&t=nlKcPK5rSBOiUjvu-1) |
 | Weitere Artefakte [Optional] | [PO Skizze.jpg](./docs/vorbereitungsaufgaben/PO%20Skizze.jpg), [PO crazy8.jpg](./docs/vorbereitungsaufgaben/PO%20crazy8.jpg), [Übung 9 Personas und User Journey.pdf](./docs/vorbereitungsaufgaben/%C3%9Cbung%209%20Personas%20und%20User%20Journey.pdf) |
-
-> **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
-
-> **Testzugänge:** Verwendet eigens eingerichtete Testkonten mit unkritischen Daten. Bei einem öffentlichen Repository gebt ihr hier nur den vereinbarten Bereitstellungsweg an. Persönliche Passwörter, API-Schlüssel und andere Geheimnisse dürfen nicht im Repository stehen.
-
-<!-- Zentrale Projektlinks ausschliesslich in der Projektübersicht pflegen. Spezifische Nachweise wie Codestellen oder Testprotokolle direkt im jeweiligen Fachkapitel verlinken. -->
 
 ## Inhaltsverzeichnis
 
@@ -41,25 +33,18 @@
 
 > **Hinweis:** Massgeblich sind die im **Unterricht** und auf **Moodle** kommunizierten Anforderungen.
 
-<!-- Diese Vorlage ist für eine README.md im Repository gedacht. -->
-
-<!-- WICHTIG: Reihenfolge, Nummerierung und Benennung der vorgegebenen Kapitel beibehalten. Als [Optional] gekennzeichnete Abschnitte dürfen entfallen, sofern in den Übungen nichts anderes verlangt wird. Ohne KI-Einsatz dürfen zudem die Unterkapitel 6.1–6.3 entfallen; die ausdrückliche Angabe dazu in Kap. 6 bleibt verpflichtend. Die in Kap. 4 vorgesehenen Einträge für einzelne Erweiterungen sind entsprechend zu ergänzen. -->
-
 ## 1. Ausgangslage
-Kurz beschreiben, welches Problem adressiert wird und welches Ergebnis angestrebt ist. Wem nützt die Lösung, wer ist beteiligt oder betroffen?
 - **Problem:** Gespeicherte TikTok-Kochvideos sind in App-Listen schwer wiederzufinden, beim Kochen oft zu schnell geschnitten und enthalten nicht immer klare Zutatenlisten oder Mengenangaben.
 - **Ziele:** TikTok-Rezepte zentral speichern, nach Kategorien und Suchbegriffen wiederfinden und als strukturierte Schritt-für-Schritt-Anleitung nachkochen.
 - **Primäre Zielgruppe:** Social-Media-affine Personen, insbesondere Studierende und WG-Köch:innen.
 
 
 ## 2. Lösungsidee
-Beschreibt die Lösungsidee.
 - **Kernfunktionalität:** Rezepte mit Zutaten, optionaler Zubereitung und TikTok-Link erfassen, auf dem Dashboard kategorisiert suchen, Details ansehen, bearbeiten und löschen. Nach dem Kochen können weitere Bewertungen abgegeben werden; angezeigt wird der Durchschnitt aller Bewertungen. Benutzer können sich mit einem eindeutigen Namen anmelden, Rezepte speichern und auf einer persönlichen Seite als bereits gekocht markieren.
 - **Annahmen [Optional]:** Eine strukturierte, schnell durchsuchbare Rezeptsammlung erleichtert das Wiederfinden und Nachkochen gespeicherter Kurzvideos.
 - **Abgrenzung [Optional]:** Einbindung anderer Videoplattformen, Eigene Video/Bilder. Automatisches Auslesen von Rezept und Zutaten aus Videobeschreibung von Tiktok.
 
 ## 3. Vorgehen & Artefakte
-Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
 - **Zielgruppenverständnis:** Die drei Proto-Personas konkretisieren unterschiedliche Nutzungssituationen: Lisa, die spontane Studentin, sucht abends schnelle Kochinspiration in ihrer WG; Kevin, der strukturierte Meal-Prepper, möchte Rezepte und Einkäufe planen; Sarah, die experimentierfreudige WG-Köchin, kocht für mehrere Personen und möchte eigene Anpassungen festhalten. Personas und User Journey sind in [Übung 9 Personas und User Journey.pdf](./docs/vorbereitungsaufgaben/%C3%9Cbung%209%20Personas%20und%20User%20Journey.pdf) dokumentiert.
@@ -77,12 +62,11 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 ### 3.4 Prototype
 
 #### 3.4.1. Entwurf (Design)
-Beschreibt die Gestaltung und Interaktion.
 > **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
 - **Informationsarchitektur:** Die gemeinsame Navigation enthält Home, Rezept hinzufügen, eine Rezeptsuche, eine Anmeldung über das Benutzersymbol sowie den Link «Meine gespeicherten Rezepte». Das Dashboard zeigt kategorisierte Rezeptkarten und ein Zufallsrezept; Erfassungsformular und Detailseite unterstützen das Speichern, Bearbeiten und Löschen. Angemeldete Benutzer verwalten ihre persönliche Liste auf einer eigenen Seite und können dort Rezepte als «Bereits gekocht» markieren.
 - **User Interface Design:** Helles, warmes Dashboard mit korallroten Aktionen, salbeigrüner Hero-Fläche und TikTok-Player-Vorschauen in den Rezeptkarten. Die Detailseite bindet den Player ebenfalls ein und bietet einen externen TikTok-Link als Ausweichmöglichkeit. Besonderes Augenmerk lag auf der mobilen Rezeptdetailansicht: Zutaten, Zubereitung, Bewertungen und Video sollen auf einem Handy übersichtlich angeordnet und gut bedienbar sein. Das Login-/Registrierungsfenster öffnet sich beim Benutzersymbol, beim Zugriff auf die persönliche Liste und beim Speichern eines Rezepts; angemeldete Benutzer sehen dort nur ihren Benutzernamen und den Abmeldebutton.
 - **Designentscheidungen:** Klare Typografie und sichtbare Aktionen unterstützen die spontane Nutzung. Zutaten, optionale schriftliche Kochschritte und optionale Portionenzahl sind getrennt und schnell erfassbar; wenn eine schriftliche Anleitung fehlt, hilft das eingebettete Video beim Nachkochen. Bewertungen können nach jedem erneuten Kochen ergänzt werden; Karten und Detailansicht zeigen den Durchschnitt sowie die Anzahl der Bewertungen. Anmeldung und Registrierung erfordern ein Passwort mit mindestens sechs Zeichen.
-- **Screenshots des Prototyps:** Die Screenshots zeigen die wichtigsten Ansichten. Vor der Abgabe sicherstellen, dass sichtbare Benutzernamen und Rezeptdaten als Testdaten geeignet sind.
+- **Screenshots des Prototyps:** Die Screenshots zeigen die wichtigsten Ansichten.
 
   **Dashboard** – Navigation, Kategorien, Rezeptkarten mit TikTok-Vorschauen und Zufallsrezept-Schaltfläche:
   ![TokRecipe-Dashboard mit Rezeptkategorien, Video-Vorschauen und Zufallsrezept](./docs/screenshots/dashboard.jpeg)
@@ -106,10 +90,9 @@ Beschreibt die Gestaltung und Interaktion.
   ![Gespeicherte Rezepte auf einem Smartphone](./docs/screenshots/saved-recipe-phone.jpeg)
 
 #### 3.4.2. Umsetzung (Technik)
-Fasst die technische Realisierung zusammen.
-- **Technologie-Stack (lokal installierte Versionen, Stand 26.11.2026):** SvelteKit 3.4.0, Svelte 5.58.0, Vite 8.3.8, `@sveltejs/adapter-netlify` 7.0.1, `@sveltejs/vite-plugin-svelte` 7.3.1, MongoDB Node.js Driver 6.22.0, Node.js 24.21.0 und npm 11.19.0. Die Versionen der JavaScript-Pakete stammen aus der installierten Projektumgebung; Node.js und npm sind die auf dem Entwicklungsrechner verwendeten Versionen.
+- **Technologie-Stack (lokal installierte Versionen, Stand 26.11.2026):** SvelteKit 3.4.0, Svelte 5.58.0, Vite 8.3.8, `@sveltejs/adapter-netlify` 7.0.1, `@sveltejs/vite-plugin-svelte` 7.3.1, MongoDB Node.js Driver 6.22.0, Node.js 24.21.0 und npm 11.19.0. Für die automatisierten Unit-Tests wird Vitest verwendet (siehe Kapitel 4.2.3). Die Versionen der JavaScript-Pakete stammen aus der installierten Projektumgebung; Node.js und npm sind die auf dem Entwicklungsrechner verwendeten Versionen.
 - **Tooling:** Visual Studio Code, Git 2.56.0.windows.4, MongoDB Compass und MongoDB Atlas. KI-Unterstützung ist in Kap. 6 dokumentiert.
-- **Vorgehen bei der Implementierung:** Iterative Umsetzung der Dashboard-Oberfläche, Formular- und Detail-Workflows sowie der serverseitigen MongoDB-Anbindung. Die Verbindung zu MongoDB Atlas wurde eingerichtet und vom Studierenden als funktionsfähig bestätigt. Das Löschen eines Rezepts erfordert ein serverseitig geprüftes Admin-Passwort aus `ADMIN_DELETE_PASSWORD`. TikTok-Videos werden über den offiziellen Embed Player eingebunden; für noch nicht auflösbare Kurzlinks wird die Video-ID über TikToks oEmbed-Schnittstelle ermittelt.
+- **Vorgehen bei der Implementierung:** Dashboard-Oberfläche, Formular- und Detail-Workflows sowie die serverseitige MongoDB-Anbindung wurden iterativ umgesetzt. Die MongoDB-Atlas-Verbindung wurde eingerichtet und manuell getestet. Das Löschen eines Rezepts erfordert ein serverseitig geprüftes Admin-Passwort aus `ADMIN_DELETE_PASSWORD`. TikTok-Videos werden über den offiziellen Embed Player eingebunden; für noch nicht auflösbare Kurzlinks wird die Video-ID über TikToks oEmbed-Schnittstelle ermittelt.
 - **Struktur & Komponenten:** Die Anwendung und ihre Dateien liegen direkt im Repository-Stammverzeichnis. `src/routes/+page.svelte` und `+page.server.js` zeigen und suchen Rezepte. `/recipes/new` erfasst ein Rezept; `/recipes/[id]` zeigt, bearbeitet und löscht es. `src/lib/server/mongodb.js` kapselt den Datenbankzugriff; `recipe-form.js` validiert Formulareingaben. Das gemeinsame Layout und die Routenseiten sind Svelte-Komponenten.
 - **Daten & Schnittstellen:** Rezepte werden serverseitig in der MongoDB-Datenbank `tokrecipe`, Collection `recipes`, gespeichert und von dort geladen. Einzelbewertungen werden als Liste gespeichert; der angezeigte Bewertungswert ist ihr Durchschnitt. Ältere Rezepte mit einer einzelnen Bewertung werden weiterhin unterstützt. Benutzer werden über eindeutige Benutzernamen in der Collection `users` verwaltet; Passwörter werden mit Salt und scrypt-Hash gespeichert. Sitzungen werden in `sessions` gespeichert und persönliche Rezeptzuordnungen sowie deren Kochstatus in `savedRecipes`. Die Verbindungsdaten liegen lokal in `.env` und werden nicht versioniert. Die Datenbank und Collections entstehen mit den ersten gespeicherten Daten.
 - **Deployment:** Die App ist auf Netlify veröffentlicht; der Usability-Test wurde am 16.12.2026 mit dem Deploy auf [tokrecipe.netlify.app](https://tokrecipe.netlify.app/) zum Git-Commit `0742cec` durchgeführt. Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
@@ -118,11 +101,7 @@ Fasst die technische Realisierung zusammen.
 
 ### 3.5 Validate
 
-> **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
-
-# Usability Evaluation – TokRecipe
-
-## 1. Rahmenbedingungen & Methodik
+#### 1. Rahmenbedingungen & Methodik
 
 - **Getestete Version:** [https://tokrecipe.netlify.app/](https://tokrecipe.netlify.app/) (Git-Commit: `0742cec`)
 - **Testdatum:** 16.12.2026
@@ -139,7 +118,7 @@ Fasst die technische Realisierung zusammen.
 - *Setup:* Laptop mit geöffneter Web-App (mit 3–4 vorbefüllten Beispielrezepten in MongoDB); Aufgabenstellungen schriftlich auf einem zweiten Gerät bereitgestellt.
 - **Stichprobe:** 2 Testpersonen (`P1`, `P2`, anonymisiert), Mitstudierende ohne Vorkenntnisse des Prototyps (Profil: Studierende/Privatpersonen, die Rezepte digital sammeln und nachkochen).
 
-## 2. Szenario-basierte Testaufgaben
+#### 2. Szenario-basierte Testaufgaben
 
 **Ausgangslage**
 
@@ -150,7 +129,7 @@ Fasst die technische Realisierung zusammen.
 - **Aufgabe 3 – Rezept bewerten und anpassen:** Sie haben das soeben gespeicherte Gericht inzwischen nachgekocht. Es hat Ihnen sehr gut geschmeckt, allerdings würden Sie beim nächsten Mal etwas weniger Salz verwenden. Halten Sie Ihre Bewertung sowie diese Anpassung beim entsprechenden Rezept fest.
 - **Aufgabe 4 – Persönliches Konto anlegen und Rezept sichern:** Sie möchten Ihre Rezeptideen künftig dauerhaft unter Ihrem eigenen Zugang verwalten, damit Sie jederzeit und von verschiedenen Geräten aus darauf zugreifen können. Richten Sie sich dafür einen eigenen Zugang ein und speichern Sie anschliessend ein neues Rezept *(z. B. «Pasta al Limone»)* in Ihrer Sammlung.
 
-## 3. Kennzahlen & Beobachtungen
+#### 3. Kennzahlen & Beobachtungen
 
 | Aufgabe | Erfolgsquote | Zeitbedarf (ca.) | Beobachtungen (P1 & P2) |
 | --- | --- | --- | --- |
@@ -159,7 +138,7 @@ Fasst die technische Realisierung zusammen.
 | **Aufgabe 3:** Bewerten & Bearbeiten | 2 / 2 (100 %) | 30 Sek. | Schnell und intuitiv gelöst; keine Probleme aufgetreten. |
 | **Aufgabe 4:** Account anlegen & Rezept speichern | 2 / 2 (100 %) | 2 Min. | **P1:** Klickte auf «Speichern» → Registrierungsfenster öffnete sich → Account erstellt, aber Rezept *nicht* gespeichert. **P2:** Erstellte *zuerst* den Account und klickte dann auf «Speichern» – alles funktionierte. |
 
-### Zusammengefasstes Feedback Grid
+##### Zusammengefasstes Feedback Grid
 
 | + Was hat gut funktioniert? Was hat gefallen? | − Was hat nicht/schlecht funktioniert? Was hat gestört? |
 | --- | --- |
@@ -169,7 +148,7 @@ Fasst die technische Realisierung zusammen.
 | --- | --- |
 | • `P1`: KI-Anbindung, um Daten automatisch aus TikTok auszulesen<br>• `P2`: Halbe Sterne bei der Bewertung | • `P1` und `P2` wählten bei Aufgabe 4 unterschiedliche Abläufe: einer funktionierte fehlerfrei, der andere führte zu einem Fehler beim Speichern. |
 
-## 4. Issue Map & Priorisierung
+#### 4. Issue Map & Priorisierung
 
 Bewertung nach der Schweregrad-Skala (`0` = kein Problem, `1` = kosmetisches Problem, `2` = kleines Problem, `3` = grosses Problem, `4` = Usability-Katastrophe):
 
@@ -180,15 +159,15 @@ Bewertung nach der Schweregrad-Skala (`0` = kein Problem, `1` = kosmetisches Pro
 | **#3** | Aufgabe 3: Bewertung | Dezimalwerte beim Bewertungsdurchschnitt werden in der Sterneanzeige auf ganze Sterne gerundet; `P2` wünschte halbe Sterne. | Die Anzeige rundet den Durchschnitt nun auf den nächsten halben Stern auf. Bei der Eingabe bleiben Bewertungen auf ganze Sterne beschränkt. | **1** | **Tiefe Priorität** – *behoben* |
 | **#4** | Startseite / Kategorien | Beschreibung der Kategorien befindet sich laut `P1` am falschen Ort. | Platzierung/Anordnung der Kategorie-Beschreibung kann optimiert werden. Lösung: Alternative Platzierung prüfen. | **1** | **Tiefe Priorität** – *andere Platzierung wird überprüft und dann entschieden* |
 
-## 5. Nachweise
+#### 5. Nachweise
 
 - [Anonymisierte Testprotokolle, Zeitmessungen und Feedback Grid der Tests mit `P1` und `P2` vom 16.12.2026](./docs/usability-evaluation-protokoll.md)
 
-## 6. Zusammenfassung der Resultate
+#### 6. Zusammenfassung der Resultate
 
 Beide Testpersonen konnten alle vier Testaufgaben abschliessen und bewerteten das schlichte Design sowie die generelle Usability positiv. Das Finden, Bewerten und Bearbeiten von Rezepten gelang sehr schnell und ohne Hürden. Bei Aufgabe 4 trat zunächst ein gravierendes Usability-Problem (Issue #1) auf: Wenn Nutzende zuerst auf «Speichern» klickten und sich erst danach registrierten, wurde das Rezept nicht gespeichert. Der Fehler wurde behoben und der Ablauf auf Commit `969a742` manuell erfolgreich nachgetestet. Das Grundkonzept von TokRecipe funktioniert somit gut und erfordert keine grundsätzliche Umstellung, sondern gezielte Detailverbesserungen.
 
-## 7. Abgeleitete Verbesserungen (Priorisiert)
+#### 7. Abgeleitete Verbesserungen (Priorisiert)
 
 1. **Speichervorgang bei Registrierung absichern (Issue #1 – behoben):**
    - *Begründung:* Verhindert Frustration und doppelte Arbeit, wenn Nutzende erst beim Speichern merken, dass ein Account benötigt wird.
@@ -235,8 +214,8 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
   - **Passwort zu kurz:** zeigt die Mindestlängen-Fehlermeldung bei weniger als sechs Zeichen.
 
     ![Mindestlängen-Fehlermeldung für ein zu kurzes Registrierungspasswort](./docs/screenshots/zukurzespasswort-registrierung.png)
-  Relevante Codestellen: `src/routes/+layout.svelte`, `src/routes/+page.server.js`, `src/lib/server/auth.js`.
-- **Bezug zur Evaluation:** Nein
+  Relevante Codestellen: [`src/routes/+layout.svelte`](./src/routes/+layout.svelte), [`src/routes/+page.server.js`](./src/routes/+page.server.js), [`src/lib/server/auth.js`](./src/lib/server/auth.js).
+- **Bezug zur Evaluation:** Der automatische Speichervorgang nach erfolgreicher Anmeldung oder Registrierung behebt Issue #1 aus der Evaluation. Der Fix wurde auf Commit `969a742` manuell erfolgreich nachgetestet.
 
 #### 4.1.2 Persönliche gespeicherte Rezepte und Kochstatus
 - **Beschreibung & Nutzen:** Angemeldete Benutzer können Rezepte auf der Detailseite speichern und auf der persönlichen Seite «Meine gespeicherten Rezepte» verwalten. Rezepte können als «Bereits gekocht» markiert, wieder geöffnet oder aus der Liste entfernt werden.
@@ -246,7 +225,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 
   ![Rezept gespeichert mit sichtbarer Erfolgsmeldung](./docs/screenshots/recipe-saved-feedback.jpeg)
 
-  Relevante Codestellen: `src/routes/saved/+page.svelte`, `src/routes/saved/+page.server.js`, `src/routes/recipes/[id]/+page.server.js`.
+  Relevante Codestellen: [`src/routes/saved/+page.svelte`](./src/routes/saved/+page.svelte), [`src/routes/saved/+page.server.js`](./src/routes/saved/+page.server.js), [`src/routes/recipes/[id]/+page.server.js`](<./src/routes/recipes/[id]/+page.server.js>).
 - **Bezug zur Evaluation:** Nein
 
 #### 4.1.3 Wiederholte Bewertungen und Durchschnittsanzeige
@@ -267,14 +246,14 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 
   ![Erfolgreich gespeicherte Bewertung mit aktualisiertem Durchschnitt](./docs/screenshots/recipe-rating-success.jpeg)
 
-  Relevante Codestellen: `src/routes/recipes/[id]/+page.svelte`, `src/routes/+page.svelte`, `src/routes/recipes/[id]/+page.server.js`, `src/lib/server/recipe-rating.js`.
+  Relevante Codestellen: [`src/routes/recipes/[id]/+page.svelte`](<./src/routes/recipes/[id]/+page.svelte>), [`src/routes/+page.svelte`](./src/routes/+page.svelte), [`src/routes/recipes/[id]/+page.server.js`](<./src/routes/recipes/[id]/+page.server.js>), [`src/lib/server/recipe-rating.js`](./src/lib/server/recipe-rating.js), [`src/lib/rating-display.js`](./src/lib/rating-display.js).
 - **Bezug zur Evaluation:** Die Evaluation ergab bei `P2` (Issue #3), dass halbe Sterne gewünscht waren. Zudem wurde ein Durchschnitt von 4,5 bisher als fünf volle Sterne angezeigt. Aufgrund dieser Beobachtung wurde die Bewertungsanzeige auf halbe Sterne umgestellt; die Auswahl einzelner Bewertungen bleibt wie bisher auf ganze Sterne beschränkt.
 
 #### 4.1.4 Eingebettete TikTok-Videos und Vorschauen
 - **Beschreibung & Nutzen:** Gespeicherte TikTok-Beiträge können direkt auf der Rezeptdetailseite abgespielt und auf dem Dashboard als lazy-geladene Vorschau angezeigt werden.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt einen TikTok-Link, aber keine eingebettete Playeranzeige oder Dashboard-Vorschau.
 - **Umsetzung:** Die Video-ID wird aus dem Link extrahiert oder über TikToks oEmbed-Schnittstelle aufgelöst. Die Einbettung liegt in `src/routes/+page.svelte` und `src/routes/recipes/[id]/+page.svelte`; die Auflösung in `src/lib/server/tiktok.js`.
-- **Nachweise:** Die [Dashboard-Ansicht](./docs/screenshots/dashboard.jpeg) zeigt eingebettete TikTok-Vorschauen in den Rezeptkarten; der [Rezeptdetail-Screenshot](./docs/screenshots/recipe-detail.jpeg) zeigt den Player beim vollständigen Rezept. Relevante Codestellen: `src/lib/server/tiktok.js`, `src/routes/+page.svelte`, `src/routes/recipes/[id]/+page.svelte`. Originallinks werden pro Rezept gespeichert.
+- **Nachweise:** Die [Dashboard-Ansicht](./docs/screenshots/dashboard.jpeg) zeigt eingebettete TikTok-Vorschauen in den Rezeptkarten; der [Rezeptdetail-Screenshot](./docs/screenshots/recipe-detail.jpeg) zeigt den Player beim vollständigen Rezept. Relevante Codestellen: [`src/lib/server/tiktok.js`](./src/lib/server/tiktok.js), [`src/routes/+page.svelte`](./src/routes/+page.svelte), [`src/routes/recipes/[id]/+page.svelte`](<./src/routes/recipes/[id]/+page.svelte>). Originallinks werden pro Rezept gespeichert.
 - **Bezug zur Evaluation:** Nein
 
 #### 4.1.5 Passwortgeschütztes Löschen und erweiterte Erfassung
@@ -287,24 +266,90 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 
   ![Browser-Validierung eines nicht ausgefüllten Pflichtfelds im Rezeptformular](./docs/screenshots/recipe-form-validation.png)
 
-  Relevante Codestellen: `src/routes/recipes/[id]/+page.svelte`, `src/routes/recipes/[id]/+page.server.js`, `src/routes/recipes/new/+page.svelte`, `src/lib/server/recipe-form.js`.
+  Relevante Codestellen: [`src/routes/recipes/[id]/+page.svelte`](<./src/routes/recipes/[id]/+page.svelte>), [`src/routes/recipes/[id]/+page.server.js`](<./src/routes/recipes/[id]/+page.server.js>), [`src/routes/recipes/new/+page.svelte`](./src/routes/recipes/new/+page.svelte), [`src/lib/server/recipe-form.js`](./src/lib/server/recipe-form.js).
 - **Bezug zur Evaluation:** Nein
 
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
 
-#### 4.2.1 [Titel der Erweiterung]
-- **Beschreibung & Nutzen:** _[Was wurde zusätzlich erarbeitet oder verbessert und welchen Mehrwert bietet es?]_
-- **Abgrenzung zum Mindestumfang:** _[Was geht konkret über die verbindlichen Anforderungen hinaus?]_
-- **Umsetzung:** _[Wie wurde vorgegangen und was ist das Ergebnis?]_
-- **Nachweise:** _[Screenshot(s) mit Erläuterung; Links auf Artefakte, Konfigurationen oder andere Ergebnisse; bei Code zusätzlich Referenzen auf die relevanten Codestellen]_
-- **Bezug zur Evaluation:** _[Wurde die Erweiterung aus der Evaluation abgeleitet? Falls ja: auf die betreffende Beobachtung bzw. das Issue verweisen. Andernfalls: «Nein».]_
+#### 4.2.1 Anforderungskatalog mit MoSCoW-Priorisierung
+- **Beschreibung & Nutzen:** Die Anforderungen an TokRecipe sind nach MoSCoW priorisiert. Dadurch werden der dokumentierte Mindestumfang, wichtige Qualitätsziele, optionale Erweiterungen und bewusst ausgeklammerte Funktionen transparent voneinander abgegrenzt.
+- **Abgrenzung zum Mindestumfang:** Die Priorisierung ist ein zusätzliches Requirements-Engineering-Artefakt und ergänzt den dokumentierten Mindestumfang, ohne die verbindlichen Aufgabenstellungen aus den Übungen zu ersetzen.
+- **Umsetzung:** Die Anforderungen wurden anhand der Projektvorgaben und des umgesetzten Funktionsumfangs geordnet:
+
+  | MoSCoW | Einordnung für TokRecipe |
+  | --- | --- |
+  | **Must** | Im Projekt als Mindestumfang dokumentiert: Rezepte erfassen, anzeigen, bearbeiten und löschen; Rezepte mit Zutaten und TikTok-Link speichern; Rezepte suchen und nach Kategorien anzeigen; Daten in MongoDB persistieren; App online bereitstellen; zentrale Formulare validieren und Rückmeldungen anzeigen; die Hauptansichten für kleine Bildschirme anpassen. |
+  | **Should** | Wichtige Qualitätsverbesserungen über die dokumentierten Kernanforderungen hinaus: das Rezept nach erfolgreicher Anmeldung automatisch speichern (Evaluation, Issue #1) und Bewertungsdurchschnitte mit halben Sternen anzeigen (Issue #3). |
+  | **Could** | Zusätzliche Funktionen über den Kernumfang hinaus: Benutzerkonten, persönliche gespeicherte Rezepte und Kochstatus, wiederholte Bewertungen, eingebettete TikTok-Vorschauen sowie optionale Portionen und Zubereitungstexte. |
+  | **Won't (für diesen Prototyp)** | Automatisches KI-gestütztes Auslesen von Zutaten und Rezeptangaben aus TikTok-Videos sowie die Einbindung weiterer Videoplattformen. |
+
+- **Nachweise:** Die priorisierte Anforderungstabelle ist oben in diesem Eintrag dokumentiert. Ein separater Screenshot ist nicht erforderlich, da die Tabelle direkt in diesem Abschnitt enthalten ist.
+- **Bezug zur Evaluation:** Nein. Der Katalog ordnet Projektumfang und Erweiterungen; er wurde nicht aus einem einzelnen Evaluationsergebnis abgeleitet.
+
+#### 4.2.2 Datenmodell und SvelteKit-Architektur
+- **Beschreibung & Nutzen:** Das Diagramm macht die Datenhaltung und den Weg einer Anfrage durch TokRecipe nachvollziehbar. Es zeigt, wie die SvelteKit-Oberfläche über serverseitige Loads und Actions auf MongoDB und den TikTok-oEmbed-Dienst zugreift.
+- **Abgrenzung zum Mindestumfang:** Die strukturierte Visualisierung des Datenmodells und des technischen Datenflusses ist ein zusätzliches Architekturartefakt; sie ändert weder die Anwendungsfunktionen noch das Datenbankschema.
+- **Umsetzung:** Das Diagramm bildet die tatsächlichen Collections ab. Bewertungen werden als `ratings`-Array direkt im jeweiligen Rezeptdokument der `recipes`-Collection gespeichert; es gibt keine separate `ratings`-Collection. Persönliche Rezeptzuordnungen liegen in `savedRecipes`.
+
+  ```mermaid
+  flowchart LR
+      browser["Browser"]
+      ui["Svelte-Komponenten<br/>+page.svelte"]
+      routes["SvelteKit-Routen<br/>load und Form Actions"]
+      server["Servermodule<br/>auth, recipe-form,<br/>recipe-rating, tiktok"]
+      db["mongodb.js"]
+
+      subgraph mongo["MongoDB"]
+          recipes[("recipes<br/>Rezeptdaten und ratings[]")]
+          users[("users")]
+          sessions[("sessions")]
+          saved[("savedRecipes<br/>userId und recipeId")]
+      end
+
+      tiktok["TikTok oEmbed"]
+      embed["TikTok Embed Player"]
+
+      browser --> ui --> routes --> server --> db
+      db --> recipes
+      db --> users
+      db --> sessions
+      db --> saved
+      server -->|"Kurzlink auflösen"| tiktok
+      ui -->|"Video einbetten"| embed
+  ```
+
+- **Nachweise:** Das Mermaid-Diagramm oben zeigt Datenfluss und Collections; ein separater Screenshot ist nicht erforderlich, da GitHub das Diagramm direkt rendert. Die technische Umsetzung ist in [`src/routes/`](./src/routes/), [`src/lib/server/mongodb.js`](./src/lib/server/mongodb.js), [`src/lib/server/auth.js`](./src/lib/server/auth.js), [`src/lib/server/recipe-rating.js`](./src/lib/server/recipe-rating.js) und [`src/lib/server/tiktok.js`](./src/lib/server/tiktok.js) nachvollziehbar. Gespeicherte Rezeptverknüpfungen enthalten die Benutzer-ID als `ObjectId` und die Rezept-ID als Zeichenkette.
+- **Bezug zur Evaluation:** Nein. Das Diagramm dokumentiert die bestehende technische Architektur.
+
+#### 4.2.3 Automatisierte Unit-Tests mit Vitest
+- **Beschreibung & Nutzen:** Automatisierte Unit-Tests prüfen die reine Rezeptformular-, Bewertungs- und TikTok-Link-Logik. Sie helfen, Regressionen bei Eingabevalidierung, Durchschnittsberechnung, älteren Einzelbewertungen und der Auflösung von Video-IDs früh zu erkennen.
+- **Abgrenzung zum Mindestumfang:** Die automatisierten Tests und der dafür eingerichtete Test-Runner ergänzen die manuelle Prüfung der Anwendung; sie ersetzen weder die Usability-Evaluation noch End-to-End-Tests.
+- **Umsetzung:** Vitest ist als Entwicklungsabhängigkeit eingerichtet. Die Tests liegen in `tests/recipe-form.test.js`, `tests/recipe-rating.test.js` und `tests/tiktok.test.js`; Netzwerkantworten der TikTok-oEmbed-Abfrage werden im Test simuliert. Der Testlauf wird im Repository-Stammverzeichnis mit `npm test` ausgeführt.
+- **Nachweise:** Der Screenshot zeigt den erfolgreichen Lauf von `npm test` mit **12 bestandenen Tests in 3 Testdateien**. Die Testdateien sind [`tests/recipe-form.test.js`](./tests/recipe-form.test.js), [`tests/recipe-rating.test.js`](./tests/recipe-rating.test.js) und [`tests/tiktok.test.js`](./tests/tiktok.test.js); die getestete Logik liegt in [`src/lib/server/recipe-form.js`](./src/lib/server/recipe-form.js), [`src/lib/server/recipe-rating.js`](./src/lib/server/recipe-rating.js) und [`src/lib/server/tiktok.js`](./src/lib/server/tiktok.js).
+
+  ![Vitest-Testlauf mit 12 bestandenen Tests in 3 Testdateien](./docs/screenshots/vitest-tests.png)
+
+- **Bezug zur Evaluation:** Nein. Die Unit-Tests sind eine zusätzliche technische Qualitätssicherung und bilden nicht die moderierte Usability-Evaluation ab.
+
+#### 4.2.4 Anpassung des KI-Agenten-Workflows
+- **Beschreibung & Nutzen:** Projektspezifische Copilot-Instructions stellen relevanten Architektur- und Arbeitskontext direkt in VS Code bereit. Das fördert konsistente Änderungen und verweist auf Sicherheits-, Validierungs- und Dokumentationskonventionen.
+- **Abgrenzung zum Mindestumfang:** Die Anpassung des KI-Agenten-Workflows ist eine zusätzliche Verbesserung des Entwicklungsprozesses und keine Funktion der Web-App.
+- **Umsetzung:** Die Repository-Datei `.github/copilot-instructions.md` fasst Projektbefehle, Architektur, Datenmodell, Konventionen und Hinweise für Änderungen zusammen. Sie enthält auch den inzwischen verfügbaren Testbefehl `npm test`.
+- **Nachweise:** Die [Copilot-Instructions](./.github/copilot-instructions.md) sind der direkt einsehbare Nachweis. Beispiel: «Keep recipe parsing and validation in `readRecipeForm` rather than duplicating it in create/edit actions.» Ein Screenshot ist nicht nötig, da die Anpassung als Textdatei direkt verlinkt ist.
+- **Bezug zur Evaluation:** Nein. Die projektbezogenen Instructions dienen der Entwicklungsunterstützung und wurden nicht aus einem einzelnen Evaluationsergebnis abgeleitet.
+
+#### 4.2.5 Strukturierte Projektorganisation und Issue-Management
+- **Beschreibung & Nutzen:** GitHub-Issues hielten ausgewählte Usability-Probleme und deren Behebung nachvollziehbar fest. Dadurch sind Beobachtung, Bearbeitung und Abschluss der Änderungen transparent.
+- **Abgrenzung zum Mindestumfang:** Issue-Management und die strukturierte Nachverfolgung von Verbesserungen ergänzen die Entwicklung der eigentlichen Rezeptverwaltungsfunktionen.
+- **Umsetzung:** Für die Evaluationsergebnisse zum Speichern nach der Registrierung und zur Sterneanzeige wurden GitHub-Issues eröffnet und nach der jeweiligen Behebung geschlossen. Kapitel 5 beschreibt zusätzlich die Commit- und Push-Praxis.
+- **Nachweise:** Die [GitHub-Issue-Seite zum Speichern nach der Anmeldung (#2)](https://github.com/jankollbrunner-ops/PR-Projektarbeit/issues/2) und die [GitHub-Issue-Seite zu halben Sternen (#3)](https://github.com/jankollbrunner-ops/PR-Projektarbeit/issues/3) zeigen die dokumentierten und geschlossenen Issues. Ein zusätzlicher Screenshot ist nicht erforderlich, da die verlinkten Issue-Seiten Inhalt und Abschlussstatus direkt belegen.
+- **Bezug zur Evaluation:** Ja. Die Issues wurden aus den Beobachtungen zu Issue #1 (Speichern nach Anmeldung) und Issue #3 (halbe Sterne) der Usability-Evaluation abgeleitet.
 
 ## 5. Projektorganisation [Optional]
 
 > **Hinweis:** Verbesserungen der Projektorganisation, für die Erweiterungspunkte beansprucht werden, müssen nach dem Schema in Kap. 4.2 dokumentiert werden. Verweist dort bei Bedarf auf die Beschreibung in diesem Kapitel, um Wiederholungen zu vermeiden.
 
-Beispiele:
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Die Anwendung liegt direkt im Repository-Stammverzeichnis; `src/routes/` enthält die Routen und `src/lib/server/` die serverseitigen Hilfsmodule.
 - **Vorgehen:** Die Seite wurde schrittweise anhand des Mockups aufgebaut. Zuerst wurden die Grundfunktionen und Hauptworkflows umgesetzt; anschliessend kamen spontan entstandene Ideen und Ergänzungen dazu. Nach jeder neuen Funktion wurde der zugehörige Workflow getestet, um Probleme und Bugs zu finden. Erkannte Fehler wurden fortlaufend zu beheben versucht.
 - **Issue-Management:** Für die in der Evaluation festgestellten Probleme wurden GitHub-Issues erstellt. Issues zu Problemen, die direkt behoben wurden, wurden nach dem Fix wieder geschlossen.
@@ -314,13 +359,13 @@ Beispiele:
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Google Gemini, einschließlich Gemini Notebook/NotebookLM auf Basis der Modulunterlagen; GitHub Copilot in Visual Studio Code; Figma Make.
+- **Eingesetzte Tools**: Google Gemini, einschliesslich Gemini Notebook/NotebookLM auf Basis der Modulunterlagen; GitHub Copilot in Visual Studio Code; Figma Make.
 - **Modelle und Versionen:**
-- Gemini Pro 3.1
-- Gemini Neon (4)
-- Gemini Notebook (Notebook mit Vorlesungsmaterial als Grundlage verknüpft mit Gemini Pro und Neon, gearbeitet in Gemini Pro und Neon)
-- Copilot Fusion (in VS Studio) wählte passendes Modell automatisch
--Figma Make
+  - Gemini Pro 3.1
+  - Gemini Neon (4)
+  - Gemini Notebook/NotebookLM mit Vorlesungsmaterial als Grundlage; bearbeitet mit Gemini Pro und Neon
+  - GitHub Copilot in VS Code; das Modell wurde automatisch ausgewählt
+  - Figma Make
 - **Zweck & Umfang**: Google Gemini unterstützte die Ideenfindung, die Problemraumanalyse, die Nutzerzentrierung, die Konzeption, die technische Machbarkeitseinschätzung, die Projektreflexion und die Qualitätssicherung. Figma Make wurde zur KI-unterstützten Überarbeitung des ursprünglichen Mockups verwendet. GitHub Copilot unterstützte die Umsetzung des SvelteKit-Prototyps, die MongoDB-Anbindung, Formularvalidierung, Gestaltung und Dokumentation.
 - **Eigene Leistung (Abgrenzung):** Projektidee, Problemraumanalyse, Personas, Papier-Skizze und ursprüngliches klickbares Figma-Mockup stammen vom Studierenden. Die von Google Gemini vorgeschlagenen Formulierungen, HMW-Fragen, Personas, Workflows und technischen Optionen sowie die Vorschläge von GitHub Copilot und Figma Make wurden kritisch geprüft, auf die eigenen Anforderungen und Modulvorgaben angepasst und selbstständig weiterverarbeitet. Sämtliche Architekturentscheide, Code-Anpassungen, Tests, Dokumentation und rechtlichen Prüfungen wurden eigenverantwortlich durchgeführt und validiert.
 
@@ -330,7 +375,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Konfiguration & Werkzeuge:** Google Gemini und Gemini Notebook/NotebookLM wurden auf Basis der Modulunterlagen eingesetzt. Figma Make unterstützte die Mockup-Überarbeitung. MongoDB-Verbindungsparameter werden lokal über die ignorierte `.env`-Datei bereitgestellt; tatsächliche Zugangsdaten gehören nicht ins Repository. Für GitHub Copilot liegt `.github/copilot-instructions.md` im Repository-Stammverzeichnis. Sie beschreibt Projektstruktur, verfügbare Befehle, Architektur, Repository-Konventionen und wichtige Sicherheits- und Dokumentationshinweise. Zudem wurde festgelegt, dass das README.md Dokument bei Codeanpassungen automatisch bei Bedarf ergänzt werden soll.
 - **Prüfung & Überarbeitung:** Bei der technischen Konzeption wurde die Machbarkeit unter anderem für Routing, `load`-Funktionen, Form Actions und MongoDB-Anbindung geprüft. Es wurde bewusst auf automatisches TikTok-Web-Scraping verzichtet und stattdessen der offizielle Embed Player beziehungsweise ein externes Öffnen des Originalvideos verwendet. Der Produktions-Build wurde ausgeführt; die MongoDB-Atlas-Verbindung funktioniert. Die zentralen Workflows wurden mehrfach manuell durchgespielt: Rezepte ansehen, hinzufügen und bearbeiten, das Zufallsrezept aufrufen, Bewertungen abgeben, Rezepte passwortgeschützt löschen sowie Anmeldung und Verwaltung gespeicherter Rezepte. Bei der Registrierung mit einem bereits verwendeten Benutzernamen wurden die Fehlermeldung und der Vorschlag eines freien Namens geprüft. Fehlende Eingaben wurden ebenfalls getestet; für Pflichtfelder zeigt das Formular Fehlermeldungen an.
 
-  Beim Testen wurde ein Fehler im Anmeldefenster entdeckt: Auch nach erfolgreicher Anmeldung öffnete ein Klick auf das Login-Symbol erneut die Anmeldemaske. Dieses Verhalten wurde korrigiert, sodass das Fenster im angemeldeten Zustand die Benutzeraktionen anzeigt. Bei der Sterneanzeige wurde festgestellt, dass Dezimalwerte des Durchschnitts auf ganze Sterne gerundet wurden. Die Anzeige stellt nun halbe Sterne dar und rundet weiterhin auf; die auswählbaren Einzelbewertungen bleiben ganze Sterne. Beim Rezeptformular wurde entschieden, nur die wesentlichen Rezeptangaben verpflichtend zu machen. Angaben wie Zubereitungszeit, Portionen und schriftliche Anleitung sind optional; fehlt eine Anleitung, verweist die Detailseite auf das eingebettete TikTok-Video als Kochhilfe. Das erleichtert das Erfassen, ohne die Pflichtangaben für ein speicherbares Rezept aufzugeben. Ende-zu-Ende-Tests werden fortlaufend durchgeführt. Die Player-Anzeige hängt zusätzlich von TikTok und der Verfügbarkeit des jeweiligen Videos ab. Sämtliche KI-Ergebnisse werden vor der Abgabe vom Studierenden geprüft und angepasst.
+  Beim Testen wurde ein Fehler im Anmeldefenster entdeckt: Auch nach erfolgreicher Anmeldung öffnete ein Klick auf das Login-Symbol erneut die Anmeldemaske. Dieses Verhalten wurde korrigiert, sodass das Fenster im angemeldeten Zustand die Benutzeraktionen anzeigt. Bei der Sterneanzeige wurde festgestellt, dass Dezimalwerte des Durchschnitts auf ganze Sterne gerundet wurden. Die Anzeige stellt nun halbe Sterne dar und rundet weiterhin auf; die auswählbaren Einzelbewertungen bleiben ganze Sterne. Beim Rezeptformular wurde entschieden, nur die wesentlichen Rezeptangaben verpflichtend zu machen. Angaben wie Zubereitungszeit, Portionen und schriftliche Anleitung sind optional; fehlt eine Anleitung, verweist die Detailseite auf das eingebettete TikTok-Video als Kochhilfe. Das erleichtert das Erfassen, ohne die Pflichtangaben für ein speicherbares Rezept aufzugeben. Ende-zu-Ende-Tests werden fortlaufend durchgeführt. Die Player-Anzeige hängt zusätzlich von TikTok und der Verfügbarkeit des jeweiligen Videos ab. KI-Ergebnisse wurden kritisch geprüft und bei Bedarf angepasst.
 
 ### 6.3 Reflexion
 - **Nutzen:** Google Gemini half insbesondere beim schnellen Strukturieren von Problemraum, Zielgruppen, HMW-Fragen, Personas, Workflows und technischen Alternativen. NotebookLM ermöglichte den thematischen Abgleich mit den Modulunterlagen. Figma Make beschleunigte die Überarbeitung des visuellen Konzepts, GitHub Copilot unterstützte repetitive Implementierungs-, Validierungs- und Dokumentationsaufgaben.
@@ -340,7 +385,14 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 
 ## 7. Anhang [Optional]
 
-- **Quellen:** Die TikTok-Videos werden über den [offiziellen TikTok Embed Player](https://developers.tiktok.com/docs/en/embed-player) eingebettet und nicht lokal kopiert. Der Original-Link bleibt pro Rezept gespeichert und ist auf der jeweiligen Detailseite erreichbar. Für Videos, die in Screenshots oder im Walkthrough konkret gezeigt werden, Creator/Account und Original-Link ergänzen; Nutzungsbedingungen der Plattform und Rechte der Urheber beachten.
+- **Quellen:** Die TikTok-Videos werden über den [offiziellen TikTok Embed Player](https://developers.tiktok.com/docs/en/embed-player) eingebettet und nicht lokal kopiert. Der Original-Link bleibt pro Rezept gespeichert und ist auf der jeweiligen Detailseite erreichbar. Nutzungsbedingungen der Plattform und Rechte der Urheber sind zu beachten. Verwendete Videos im Prototyp:
+  - Account `@i.am.never.full`: [TikTok-Video](https://www.tiktok.com/@i.am.never.full/video/7662799832536354078)
+  - Account `@nicoceps`: [TikTok-Video](https://www.tiktok.com/@nicoceps/video/7684698525644508438)
+  - Account `@jalalsamfit`: [TikTok-Video](https://www.tiktok.com/@jalalsamfit/video/7205991424486051077)
+  - Account `@gtastykitchen`: [TikTok-Video](https://www.tiktok.com/@gtastykitchen/video/7683902054661770528)
+  - Account `@maxxpane`: [TikTok-Video](https://www.tiktok.com/@maxxpane/video/7225564550144314630)
+  - Account `@alexcookjoy`: [TikTok-Video](https://www.tiktok.com/@alexcookjoy/video/7564411827162025248)
+  - Account `@the.coombs.cook`: [TikTok-Video](https://www.tiktok.com/@the.coombs.cook/video/7676508172982422815)
 - **Testskript & Materialien:** Die Usability-Evaluation wurde mit folgendem Szenario-Testskript durchgeführt:
 
   1. **Einstieg – Rezept finden:** Verschaffen Sie sich einen Überblick über die vorhandenen Rezepte und öffnen Sie ein Gericht, das Sie anspricht.

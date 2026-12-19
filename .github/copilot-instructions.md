@@ -9,11 +9,12 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm test
 ```
 
 Create or update `.env` in the repository root with `MONGODB_URI` and, when needed, `MONGODB_DB`; `MONGODB_DB` defaults to `tokrecipe`. Recipe deletion also requires `ADMIN_DELETE_PASSWORD`. Keep actual credentials in the ignored `.env`, never in tracked files. There is currently no tracked `.env.example`, so do not instruct contributors to copy one unless it is added.
 
-`npm run build` is the available project check. There is currently no test runner, test script, lint script, or test-file convention in the project, so there is no single-test command.
+`npm run build` checks the production build. `npm test` runs the Vitest unit tests in `tests/`; there is no lint script.
 
 `README.md` is the canonical project documentation and follows the project-documentation template. Keep `README.md` up to date; `VORLAGE_README.md` has been merged into it and no longer exists as a separate file.
 
