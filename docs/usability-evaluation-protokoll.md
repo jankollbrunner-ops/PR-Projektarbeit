@@ -22,7 +22,7 @@
 | **1. Rezept finden** | Ja | ~1 Min. | Fand sich auf der Startseite zurecht und öffnete ein Rezept problemlos. |
 | **2. Neues Rezept + TikTok** | Ja | ~4 Min. | Probleme / hoher Aufwand beim manuellen Kopieren der Rezeptdaten aus TikTok. |
 | **3. Bewerten & Bearbeiten** | Ja | ~30 Sek. | Schnell und ohne Rückfragen gelöst. |
-| **4. Account anlegen & Rezept speichern** | Ja | ~2 Min. | Drückte zuerst auf «Speichern», worauf sich das Registrierungsfenster öffnete. Nach der Account-Erstellung wurde das Rezept **nicht** gespeichert; erneutes Speichern war nötig. |
+| **4. Account anlegen & Rezept speichern** | Nein (im ersten Ablauf) | ~2 Min. | Drückte zuerst auf «Speichern», worauf sich das Registrierungsfenster öffnete. Nach der Account-Erstellung wurde das Rezept **nicht automatisch** gespeichert; ein erneuter Klick auf «Speichern» war erforderlich. |
 
 ### Feedback Grid (`P1`)
 
@@ -67,7 +67,7 @@
 
 | ID | Problem / Beobachtung | Schweregrad (0–4) | Priorität / Status |
 | :--- | :--- | :--- | :--- |
-| **#1** | Rezept wurde nach Klick auf «Speichern» und anschliessender Registrierung nicht automatisch gespeichert | **3** (Grosses Problem) | Hohe Priorität – *behoben: nach erfolgreicher Anmeldung/Registrierung wird es automatisch gespeichert* |
-| **#2** | Erstellen von Rezepten mit KI vereinfachen (automatisches Auslesen aus TikTok) | **1** (Kosmetisch / Komfort) | Tiefe Priorität – *Möglichkeiten überprüfen, grundsätzlich nicht eingeplant oder notwendig* |
+| **#1** | Rezept wurde nach Klick auf «Speichern» und anschliessender Registrierung nicht automatisch gespeichert | **3** (Grosses Problem) | Hohe Priorität – *behoben und nachgetestet: nach erfolgreicher Anmeldung/Registrierung wird es automatisch gespeichert* |
+| **#2** | Erstellen von Rezepten mit KI vereinfachen (automatisches Auslesen aus TikTok) | **1** (Kosmetisch / Komfort) | Tiefe Priorität – *wird nicht umgesetzt; KI-Anbindung wird nicht weiterverfolgt* |
 | **#3** | Durchschnittswerte auch mit halben Sternen anzeigen; Einzelbewertungen bleiben auf ganze Sterne beschränkt | **1** (Kosmetisch) | Tiefe Priorität – *behoben: Anzeige rundet auf den nächsten halben Stern auf* |
-| **#4** | Beschreibung der Kategorien befindet sich laut `P1` am falschen Ort | **1** (Kosmetisch) | Tiefe Priorität – *andere Platzierung wird überprüft und dann entschieden* |
+| **#4** | Beschreibung der Kategorien befindet sich laut `P1` am falschen Ort | **1** (Kosmetisch) | Tiefe Priorität – *wird nicht umgesetzt; keine Anpassung für diesen Prototyp vorgesehen* |
