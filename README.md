@@ -4,7 +4,7 @@
 
 | Angabe | Inhalt |
 |---|---|
-| Projekttitel | TokRecipe – TikTok-Rezept-Manager |
+| Projekttitel | TokRecipe - TikTok-Rezept-Manager |
 | Verfasser/in | Jan Kollbrunner, BISVZB |
 | GitHub-Repository | [jankollbrunner-ops/PR-Projektarbeit](https://github.com/jankollbrunner-ops/PR-Projektarbeit) |
 | Aktuelle App | [TokRecipe auf Netlify](https://tokrecipe.netlify.app/) |
