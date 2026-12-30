@@ -10,7 +10,7 @@
 | Aktuelle App | [TokRecipe auf Netlify](https://tokrecipe.netlify.app/) |
 | Getestete Version | [TokRecipe auf Netlify](https://tokrecipe.netlify.app/) (Git-Commit: `0742cec`, Testdatum: 16.12.2026) |
 | Testzugänge | Registrierung mit eigenen Testdaten möglich. Das Admin-Passwort zum Testen der Löschfunktion wird separat über Moodle bereitgestellt. |
-| Ursprüngliches Mockup (ohne KI) | [Rezept-Manager in Figma](https://www.figma.com/proto/8hAzFUaj6PIxLZ8Yh4tYLs/Rezept-Manager?node-id=0-1&t=3nkpRtnEPffGPvk9-1) |
+| Ursprüngliches Mockup | [Rezept-Manager in Figma](https://www.figma.com/proto/8hAzFUaj6PIxLZ8Yh4tYLs/Rezept-Manager?node-id=0-1&t=3nkpRtnEPffGPvk9-1) |
 | Überarbeitetes Mockup (Figma Make, KI) | [TokRecipe Recipe Manager](https://www.figma.com/make/Bx2pNObWdH60wCJHXJLxu2/TokRecipe-Recipe-Manager?fullscreen=1&t=nlKcPK5rSBOiUjvu-1) |
 | Weitere Artefakte | [PO Skizze.jpg](./docs/vorbereitungsaufgaben/PO%20Skizze.jpg), [PO crazy8.jpg](./docs/vorbereitungsaufgaben/PO%20crazy8.jpg), [Übung 9 Personas und User Journey.pdf](./docs/vorbereitungsaufgaben/%C3%9Cbung%209%20Personas%20und%20User%20Journey.pdf) |
 
@@ -394,6 +394,7 @@ Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartef
   - Account `@maxxpane`: [TikTok-Video](https://www.tiktok.com/@maxxpane/video/7225564550144314630)
   - Account `@alexcookjoy`: [TikTok-Video](https://www.tiktok.com/@alexcookjoy/video/7564411827162025248)
   - Account `@the.coombs.cook`: [TikTok-Video](https://www.tiktok.com/@the.coombs.cook/video/7676508172982422815)
+  - Account `@herr.ye`: [TikTok-Video als Beispiel im Demo-Video der Abgabe](https://www.tiktok.com/@herr.ye/video/7708332031704419616)
 - **Testskript & Materialien:** Die Usability-Evaluation wurde mit folgendem Szenario-Testskript durchgeführt:
 
   1. **Einstieg – Rezept finden:** Verschaffen Sie sich einen Überblick über die vorhandenen Rezepte und öffnen Sie ein Gericht, das Sie anspricht.
